@@ -1,0 +1,1650 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("./fonts/IBMPlexSans-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+}
+
+@font-face {
+  font-family: "GT Pressura";
+  src: url("./fonts/GT-Pressura-LG-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.seitenkarte {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.seitenkarte img,
+.seitenkarte video {
+  max-width: 100%;
+  height: auto;
+}
+
+.aufgabennavigation {
+  flex-wrap: wrap;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 4vh 0;
+    background-color: #273a36;
+    color: #273a36;
+    font-family: "IBM Plex Sans", sans-serif;
+}
+
+.seitenkarte {
+    width: 75%;
+    min-height: 92vh;
+    margin: 0 auto;
+    padding: 32px 20px;
+    background-color: #f3eee5;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgb(0 0 0 / 15%);
+}
+
+h1,
+h2,
+summary.uebersicht-titel {
+    font-family: "GT Pressura", sans-serif;
+    font-weight: 400;
+}
+
+header {
+    text-align: center;
+}
+
+.carousel {
+    position: relative;
+    width: min(100%, 1000px);
+    height: clamp(240px, 45vw, 460px);
+    margin: 40px auto;
+    overflow: hidden;
+}
+
+.carousel > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60%;
+    height: 80%;
+
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    transition:
+        transform 400ms ease,
+        opacity 400ms ease,
+        filter 400ms ease;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.slide[data-active] {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: none;
+    z-index: 3;
+    pointer-events: auto;
+}
+
+.slide[data-position="left"] {
+    transform: translate(-105%, -50%) scale(0.75);
+    opacity: 0.6;
+    filter: blur(2px);
+    z-index: 1;
+}
+
+.slide[data-position="right"] {
+    transform: translate(5%, -50%) scale(0.75);
+    opacity: 0.6;
+    filter: blur(2px);
+    z-index: 1;
+}
+
+.slide > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.slide:not([data-active]) {
+    visibility: hidden;
+}
+
+.slide[data-position="left"],
+.slide[data-position="right"] {
+    visibility: visible;
+}
+
+.button-prev,
+.button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #171716;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.button-prev {
+    left: 10px;
+}
+
+.button-next {
+    right: 10px;
+}
+
+.button-prev:hover,
+.button-next:hover {
+    background: #d8d7e8;
+}
+
+.themenvorschau {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+section[aria-labelledby="suche-titel"] {
+    text-align: center;
+}
+
+#themensuche {
+    width: 80%;
+    max-width: 520px;
+    padding: 14px 18px;
+    margin-top: 12px;
+
+    font: inherit;
+    font-size: 18px;
+    color: #273a36;
+    background: #fff;
+    border: 1px solid #a5b5ae;
+    border-radius: 12px;
+}
+
+#suchergebnisse {
+    width: 80%;
+    max-width: 520px;
+    margin: 12px auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+#suchergebnisse a {
+    display: block;
+    padding: 12px 16px;
+    margin-top: 6px;
+    border-radius: 8px;
+    background: #fff;
+    color: #273a36;
+    text-decoration: none;
+}
+
+#suchergebnisse a:hover,
+#suchergebnisse a:focus-visible {
+    background: #d8d7e8;
+}
+
+#suchergebnisse a:focus {
+    background-color: #c6d8d9;
+    outline: 2px solid #273a36;
+    outline-offset: 2px;
+}
+
+.buttonfuerlinks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 32px 0;
+}
+
+.linkbutton {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c6d8d9;
+  color: #000000;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.linkbutton:focus-visible,
+.aufgabennavigation button:focus-visible {
+  outline: 3px solid #273a36;
+  outline-offset: 4px;
+}
+
+.satzanalyse-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 32px 0;
+    padding-bottom: 12px;
+}
+
+.satzanalyse {
+    display: grid;
+    grid-template-columns: repeat(6, max-content);
+    gap: 6px 5px;
+    width: max-content;
+    padding-right: 240px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.satznummer {
+    grid-column: 1;
+    grid-row: 1;
+    margin-right: 10px;
+}
+
+.satzteil {
+    grid-column: var(--spalte);
+    grid-row: 1;
+    white-space: nowrap;
+}
+
+.satzanalyse .erklaerung {
+    grid-column: var(--spalte);
+    grid-row: var(--zeile);
+}
+
+.erklaerung_mit_bild {
+    display: grid;
+    grid-template-columns: 1fr 50%;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 24px;
+}
+
+.erklaerung_mit_bild h2 {
+    margin: 0 0 12px;
+    text-align: left;
+}
+
+.erklaerung_mit_bild p {
+    margin: 0;
+    text-align: left;
+}
+
+.erklaerung_mit_bild img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .erklaerung_mit_bild {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .erklaerung_mit_bild img {
+        max-width: 300px;
+    }
+
+	.nomomat {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .nomomat-kopf {
+        padding: 16px 8px;
+    }
+
+    .nomomat-kopf h2 {
+        font-size: 1.6rem;
+        letter-spacing: 0.08em;
+    }
+
+    #nomomat-nachschlagebereich {
+        grid-template-columns: 1fr;
+    }
+
+    .nomomat-wortfaecher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px;
+    }
+
+    .nomomat-bedienfeld {
+        padding: 12px;
+    }
+	
+	   .nominalbausatz {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .bausatz-kopf {
+        padding: 16px 8px;
+    }
+
+    .bausatz-regel {
+        grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .bausatz-verbal,
+    .bausatz-nominal {
+        padding: 10px 6px;
+    }
+
+    .bausatz-schalter {
+        width: 44px;
+        height: 26px;
+    }
+
+    .bausatz-schalter::before {
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .bausatz-schalter[aria-checked="true"]::before {
+        transform: translateX(18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nominalbausatz * ,
+    .nominalbausatz *::before {
+        transition: none;
+    }
+}
+
+.satzanalyse .subjekt {
+    color: #285ba6;
+}
+
+.satzanalyse .verb {
+    color: #171716;
+}
+
+.satzanalyse .objekt {
+    color: #477323;
+}
+
+.satzanalyse .agens {
+    color: #a34b16;
+}
+
+.satzanalyse .präposition {
+    color: #b33232;
+}
+
+.grammatikerklaerung {
+	text-align: justify;
+	color: #000000;
+	font-size: 1em;
+	line-height: 1.5;
+}
+
+.grammatikerklaerung img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 24px auto;
+	outline: 1px solid #273a36; 
+}
+
+.grammatiktabelle {
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	font-size: 1em;
+	color: #000000;
+	text-align: left;
+}
+
+.grammatiktabelle th,
+.grammatiktabelle td {
+	border: 1px solid #a5b5ae;
+	padding: 12px 16px;
+	vertical-align: top;
+}
+
+.grammatiktabelle th {
+	background-color: #c6d8d9;
+	color: #000000;
+}
+
+/* hier #ffffff, falls doch einfarbig weißer Hintergrund gewünscht; Nachtrag, hab mich mit Berit auf das off-white geeinigt :)*/
+.grammatiktabelle td {
+	background-color: #FDFCFA;
+}
+
+.grammatiktabelle td.hervorgehoben,
+.grammatiktabelle th.hervorgehoben {
+	background-color: #DDE8E8;
+}
+
+.grammatiktabelle-adverbial {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.grammatiktabelle-adverbial thead th:nth-child(1) {
+  width: 20%;
+}
+
+.grammatiktabelle-adverbial thead th:nth-child(2) {
+  width: 38%;
+}
+
+.grammatiktabelle-adverbial thead th:nth-child(3) {
+  width: 42%;
+}
+
+.satzbau-kasten {
+    background-color: #FDFCFA;
+    border: 1px solid #a5b5ae;
+    padding: 12px 16px;
+}
+
+.unterueberschrift {
+	text-align: center;
+	color: #000000;
+	font-size: 0.75em;
+	line-height: 2;
+}
+
+.videovorschau {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-width: 500px;
+	margin: 24px auto;
+	padding: 0;
+}
+
+.play-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+
+  background-color: rgb(39 58 54 / 85%);
+  color: white;
+  font-size: 64px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.videovorschau img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+}
+
+.erklaervideo .video-gif {
+	display: block;
+	width: min(100%, 700px);
+	height: auto;
+	margin: 24px auto;
+	border-radius: 16px;
+}
+
+.erklaervideo [hidden] {
+	display:none;
+}
+
+.irgendein_link {
+  display: inline-block;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  margin-left: 20px;
+}
+
+.aufgabennavigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  margin-bottom: 24px;
+  font-size: 1em;
+}
+
+.aufgabennavigation button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #273a36;
+  color: #fff;
+  font-size: 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aufgabenstand {
+	font-size: 20px;
+}
+
+.aufgabenkarussell {
+  width: 100%;
+  max-width: 900px;
+  margin: 32px auto;
+}
+
+.aufgabenkarte {
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 16px;
+}
+
+.aufgabenkarussell [hidden] {
+  display: none;
+}
+
+.grammatikaufgabe {
+  margin: 32px 0;
+  color: #000000;
+  font-size: 1em;
+}
+
+.grammatikaufgabe h2 {
+	font-size: 1.4em;
+}
+
+.beispielsatz {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.lueckentext {
+  background-color: #ffffff;
+  border: 1px solid #d8d7e8;
+  border-radius: 12px;
+  padding: 20px 20px 20px 48px;
+  line-height: 1.8;
+}
+
+.lueckentext li + li {
+  margin-top: 24px;
+}
+
+.lueckentext .satzende {
+  white-space: nowrap;
+}
+
+.lueckentext input.luecke-richtig {
+  border: 2px solid #39704d;
+  background-color: #edf6ef;
+}
+
+.lueckentext input.luecke-falsch {
+  border: 2px dashed #a91d06;
+  background-color: #fff1ee;
+}
+
+#lueckentext-pruefen {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+#passiv-vorher-nachher [data-schreibfeld] {
+  margin-top: 0.8rem;
+}
+
+#passiv-vorher-nachher .passiv-zuordnung {
+  display: block;
+}
+
+#passiv-vorher-nachher .passiv-verbliste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+#passiv-vorher-nachher .passiv-verb[aria-pressed="true"] {
+  outline: 3px solid #51466c;
+  outline-offset: 2px;
+}
+
+#passiv-vorher-nachher .passiv-satz {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: white;
+  border: 1px solid #c6d8d9;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+#passiv-vorher-nachher .passiv-verb {
+  font: inherit;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #938eac;
+  border-radius: 0.5rem;
+  background-color: #c6d8d9;
+  color: #302c42;
+}
+
+
+#passiv-vorher-nachher [data-schreibfeld] textarea {
+  display: block;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+#passiv-vorher-nachher [data-schreibfeld]:not([hidden]) {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+button[data-zuordnung-pruefen]:not([hidden]),
+button[data-loesungen-zeigen]:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.aufgabenkarte > button[data-enter-bestaetigen] {
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+}
+
+[data-satzpaare] [data-ergebnis="richtig"] [data-zugeordnet] {
+  color: #176b3a;
+}
+
+[data-satzpaare] [data-ergebnis="falsch"] [data-zugeordnet] {
+  color: #b42318;
+}
+
+.c1-markierung {
+    display: inline-block;
+    border: 1px solid #d72305;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+    margin-left: 0.25em;
+    font-size: 0.75em;
+    line-height: 1.2;
+    vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+  .seitenkarte {
+    padding-inline: 12px;
+  }
+
+  .lueckentext {
+    padding: 16px 12px 16px 32px;
+  }
+
+  .lueckentext input {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 36px;
+    font-size: 16px;
+  }
+
+  .lueckentext .satzende {
+    white-space: normal;
+  }
+}
+
+.nominalisierung .seitenkarte {
+  width: min(94%, 960px);
+  padding: clamp(16px, 4vw, 48px);
+}
+
+.nominalisierung nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nominalisierung nav a {
+  color: #273a36;
+  text-underline-offset: 0.25em;
+}
+
+#entdecken.nominalisierung {
+  margin: 2rem 0;
+  text-align: start;
+}
+
+.nominalisierung .meldungen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.nominalisierung .meldungen > div {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background-color: #e4eeee;
+}
+
+.nominalisierung .meldungen > div + div {
+  background-color: #e8e6f0;
+}
+
+.nominalisierung .meldungen h3 {
+  margin: 0;
+  font: 1.05rem "GT Pressura", sans-serif;
+}
+
+.nominalisierung .meldungen p {
+  margin: 0.55rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+/* Wörter im interaktiven Satzvergleich */
+
+.nominalisierung button,
+.nominalisierung input,
+.nominalisierung select {
+  font: inherit;
+}
+
+.nominalisierung button,
+.nominalisierung summary {
+  cursor: pointer;
+}
+
+.nominalisierung [data-ziel] {
+  padding: 0.16em 0.18em;
+  border: 0;
+  border-bottom: 2px solid #62506c;
+  border-radius: 4px;
+  background-color: #FDFCFA;
+  color: #382645;
+}
+
+/* Die gesuchte Stelle im ersten Satz */
+
+.nominalisierung .gesucht {
+  outline: 2px dashed #273a36;
+  outline-offset: 0;
+  padding: 0.05em 0.2em;
+  margin-inline: 0.15em;
+}
+
+/* Beide Teile eines gefundenen Paares */
+
+.nominalisierung .gefunden,
+.nominalisierung [data-ziel].gefunden {
+  background-color: #c6d8d9;
+  color: #273a36;
+  font-weight: bold;
+}
+
+.nominalisierung :focus-visible {
+  outline: 3px solid #5b386b;
+  outline-offset: 3px;
+}
+
+.nominalisierung #wortfrage {
+  font-weight: bold;
+}
+
+.nominalisierung [role="status"]:empty {
+  margin: 0;
+}
+
+/* Regelfrage, aufklappbare Erklärung und Musterlösung */
+
+#entdecken,
+.nominalisierung details,
+.nominalisierung fieldset,
+.nominalisierung .muster {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #b5c3c0;
+  border-radius: 10px;
+  background-color: #FDFCFA;
+}
+
+.nominalisierung fieldset button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.5rem 0;
+  padding: 0.8em 1em;
+  border: 1px solid #b5c3c0;
+  border-radius: 6px;
+  background-color: #f3eee5;
+  color: #273a36;
+  text-align: start;
+}
+
+/* Aufgaben im Karussell */
+
+.nominalisierung .aufgabenkarte {
+  line-height: 1.6;
+}
+
+.nominalisierung .aufgabenkarte h3 {
+  margin-top: 0;
+  font: 1.4rem "GT Pressura", sans-serif;
+}
+
+.nominalisierung .beispielsatz {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #76968f;
+  background-color: #f3eee5;
+}
+
+.nominalisierung select,
+.nominalisierung input {
+  max-width: 100%;
+  margin: 0.25rem 0;
+  padding: 0.5rem;
+  border: 1px solid #758984;
+  border-radius: 6px;
+  background-color: #FDFCFA;
+  color: #273a36;
+}
+
+.nominalisierung input {
+  width: min(100%, 22rem);
+}
+
+.nominalisierung [aria-invalid="true"] {
+  border: 2px solid #a91d06;
+}
+
+.nominalisierung [hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nominalisierung .meldungen {
+    grid-template-columns: 1fr;
+  }
+
+  .nominalisierung .aufgabenkarte {
+    padding: 16px;
+  }
+
+  .nominalisierung .aufgabennavigation {
+    gap: 0.35rem;
+  }
+
+  .nominalisierung .aufgabennavigation button {
+    padding: 0.6rem;
+  }
+
+  .nominalisierung .aufgabenstand {
+    font-size: 1rem;
+  }
+}
+
+#regelfrage > legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+#regelfrage > legend + button {
+  clear: left;
+}
+
+#weiter-vergleichen:not([hidden]),
+#erneut:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* ========================================
+   NOM-O-MAT
+   ======================================== */
+   
+.nomomat {
+    background-color: #273a36;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 700px;
+    margin: 30px auto;
+    box-sizing: border-box;
+    box-shadow: 0 8px 0 #192823,
+                0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.nomomat * {
+    box-sizing: border-box;
+}
+
+.nomomat [hidden] {
+    display: none !important;
+}
+
+.nomomat-kopf {
+    background-color: #d8d7e8;
+    color: #273a36;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 3px solid #b6b0d1;
+}
+
+.nomomat-kopf h2 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 0.12em;
+    margin: 0;
+    color: #273a36;
+}
+
+.nomomat-kopf p {
+    font-size: 0.9rem;
+    margin: 6px 0 0;
+    color: #273a36;
+}
+
+.nomomat-modi {
+    display: flex;
+    gap: 6px;
+    background-color: #192823;
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.nomomat-modi button {
+    flex: 1;
+    background-color: transparent;
+    color: #c6d8d9;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 8px;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nomomat-modi button[aria-pressed="true"] {
+    background-color: #c6d8d9;
+    color: #273a36;
+}
+
+.nomomat-modi button:hover {
+    background-color: #40554e;
+    color: #ffffff;
+}
+
+.nomomat-modi button[aria-pressed="true"]:hover {
+    background-color: #c6d8d9;
+    color: #273a36;
+}
+
+.nomomat-modi button:focus-visible {
+    outline: 3px solid #d8d7e8;
+    outline-offset: 2px;
+}
+
+.nomomat {
+    color: #f3eee5;
+    text-align: left;
+}
+
+.nomomat button,
+.nomomat input {
+    font: inherit;
+}
+
+.nomomat-wortfaecher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    background-color: #FDFCFA;
+    border: 1px solid #a5b5ae;
+    border-radius: 12px;
+}
+
+.nomomat-wortfach {
+    background-color: #d8d7e8;
+    color: #302c42;
+    border: 1px solid #938eac;
+    border-radius: 8px;
+    padding: 12px 6px;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nomomat-wortfach:hover {
+    background-color: #c6d8d9;
+}
+
+.nomomat-wortfach[aria-pressed="true"] {
+    background-color: #c6d8d9;
+    outline: 2px solid #51466c;
+    outline-offset: -2px;
+}
+
+#nomomat-nachschlagebereich {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.nomomat-bedienfeld {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px;
+    background-color: #40554e;
+    border-radius: 12px;
+}
+
+.nomomat-display {
+    background-color: #192823;
+    color: #c6d8d9;
+    border: 1px solid #76968f;
+    border-radius: 8px;
+    padding: 16px 10px;
+    text-align: center;
+}
+
+.nomomat-display p {
+    margin: 0;
+    color: #c6d8d9;
+}
+
+.nomomat-display p:first-child {
+    font-size: 0.85em;
+    margin-bottom: 12px;
+}
+
+#nomomat-auswahl,
+#nomomat-uebungswort {
+    font-family: "GT Pressura", sans-serif;
+    font-size: 1.4em;
+    overflow-wrap: anywhere;
+}
+
+#nomomat-start,
+#nomomat-weiter,
+#nomomat-uebungsformular button {
+    background-color: #c6d8d9;
+    color: #273a36;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#nomomat-start:hover,
+#nomomat-weiter:hover,
+#nomomat-uebungsformular button:hover {
+    background-color: #DDE8E8;
+}
+
+#nomomat-start:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nomomat-ausgabefach {
+    background-color: #192823;
+    border: 3px solid #40554e;
+    border-radius: 12px;
+    margin-top: 24px;
+    padding: 12px;
+    text-align: center;
+    color: #c6d8d9;
+}
+
+.nomomat-ausgabefach > p {
+    margin: 0 0 12px;
+    font-size: 0.85em;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+#nomomat-ausgabe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 12px;
+    background-color: #273a36;
+    border-radius: 8px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1em;
+    overflow-wrap: anywhere;
+}
+
+#nomomat-ausgabe:not(:empty) {
+    background-color: #c6d8d9;
+    color: #273a36;
+}
+
+.nomomat p,
+.nomomat button,
+.nomomat input,
+.nomomat label,
+#nomomat-auswahl,
+#nomomat-uebungswort,
+#nomomat-ausgabe {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1em;
+}
+
+#nomomat-uebungsbereich {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+}
+
+.nomomat-fortschritt {
+    text-align: left;
+    color: #c6d8d9;
+    font-size: 1em;
+}
+
+#nomomat-uebungsformular {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background-color: #40554e;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+#nomomat-eingabe {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 0;
+    border: 1px solid #a5b5ae;
+    border-radius: 8px;
+    background-color: #FDFCFA;
+    color: #273a36;
+    font: inherit;
+    text-align: center;
+}
+
+#nomomat-eingabe:disabled {
+    background-color: #DDE8E8;
+    color: #273a36;
+    opacity: 1;
+}
+
+#nomomat-uebungsformular button,
+#nomomat-weiter {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    margin: 0 auto;
+    font-size: 1em;
+}
+
+#nomomat-uebungsformular button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#nomomat-rueckmeldung {
+    margin: 0;
+    padding: 0;
+    font-size: 1em;
+    text-align: center;
+    background-color: transparent;
+}
+
+#nomomat-rueckmeldung:empty {
+    display: none;
+}
+
+#nomomat-rueckmeldung[data-ergebnis="richtig"] {
+    color: #c5e6ca;
+}
+
+#nomomat-rueckmeldung[data-ergebnis="falsch"] {
+    color: #f0c4b8;
+}
+
+.nomomat-display p:first-child {
+    font-size: 1em;
+}
+
+/* ========================================
+   BAUSATZ NOMINALISIERUNG
+   ======================================== */
+
+/* ========================================
+   BAUSATZ NOMINALISIERUNG
+   ======================================== */
+
+.nominalbausatz {
+    background-color: #DDE8E8;
+    color: #273a36;
+    border: 1px solid #a5b5ae;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 700px;
+    margin: 24px auto;
+    font-size: 1em;
+    text-align: left;
+}
+
+.nominalbausatz button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Überschrift */
+
+.bausatz-kopf {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.bausatz-kopf h2 {
+    font-family: "GT Pressura", sans-serif;
+    font-size: 1.4em;
+    font-weight: 400;
+    margin: 0;
+    color: #273a36;
+}
+
+/* Zentrale Modusauswahl */
+
+.bausatz-modi {
+    display: flex;
+    gap: 6px;
+    background-color: #FDFCFA;
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.bausatz-modi button {
+    flex: 1;
+    background-color: transparent;
+    color: #273a36;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 6px;
+    transition: background-color 0.2s;
+}
+
+.bausatz-modi button[aria-pressed="true"] {
+    background-color: #c6d8d9;
+}
+
+.bausatz-modi button:hover {
+    background-color: #DDE8E8;
+}
+
+/* Grammatische Bausteine */
+
+.bausatz-regeln {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bausatz-regel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+
+.bausatz-verbal,
+.bausatz-nominal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.25em;
+    min-height: 48px;
+    height: 100%;
+    padding: 10px 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1em;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s;
+}
+
+.bausatz-verbal {
+    background-color: #c6d8d9;
+}
+
+.bausatz-nominal {
+    background-color: #FDFCFA;
+}
+
+/* Schalter */
+
+.bausatz-schalter {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    margin: 0 auto;
+    padding: 0;
+    border: 1px solid #a5b5ae;
+    border-radius: 20px;
+    background-color: #FDFCFA;
+    transition: background-color 0.2s;
+}
+
+.bausatz-schalter::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #273a36;
+    transition: transform 0.2s;
+}
+
+.bausatz-schalter[aria-checked="true"] {
+    background-color: #76968f;
+}
+
+.bausatz-schalter[aria-checked="true"]::before {
+    transform: translateX(18px);
+}
+
+/* Farbwechsel beim Umschalten */
+
+.bausatz-regel:has(.bausatz-schalter[aria-checked="true"])
+.bausatz-verbal {
+    background-color: #FDFCFA;
+}
+
+.bausatz-regel:has(.bausatz-schalter[aria-checked="true"])
+.bausatz-nominal {
+    background-color: #c6d8d9;
+}
+
+/* Tastaturbedienung */
+
+.nominalbausatz button:focus-visible {
+    outline: 2px solid #273a36;
+    outline-offset: 3px;
+}
+
+/* Beispielbereich */
+
+.bausatz-beispiel {
+    background-color: #FDFCFA;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+#bausatz-beispieltitel {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c6d8d9;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+#bausatz-beispielsatz {
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* Berits Wunsch für die Grammatikliste auf der Nominalisierungsseite*/
+.buntesaetze {
+	color: #4f2c54;
+}
+
+/* Nominalisierung: Abstand zwischen Einleitung und Übung */
+[data-uebungsbereich] {
+  margin-top: 1.5rem;
+}
+
+/* „Schritt 2 von 4“ etwas dezenter als die Aufgabenüberschrift */
+[data-uebungsbereich] h3 {
+  margin: 0 0 0.6rem;
+  color: #435b56;
+  font-size: 0.95rem;
+}
+
+/* Der Satz, den die Studierenden bearbeiten */
+[data-uebungsbereich] .beispielsatz {
+  margin: 0 0 1.4rem;
+  padding: 0.9rem 1.1rem;
+  background-color: #edf4f3;
+  border: 0;
+  border-left: 4px solid #9bb9b5;
+  border-radius: 0 10px 10px 0;
+  color: #273a36;
+  line-height: 1.55;
+}
+
+/* Frage und Antwort bilden eine Gruppe ohne sichtbaren Rahmen */
+[data-uebungsbereich] fieldset {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+[data-uebungsbereich] legend {
+  max-width: 100%;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  line-height: 1.5;
+}
+
+/* Schreibfeld: Platz auch für längere Antworten wie
+   „Durch den Vergleich der beiden Werte“ */
+[data-uebungsbereich] input[type="text"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 38rem;
+  min-height: 2.8rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #859b97;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #273a36;
+  font: inherit;
+}
+
+/* Bei aktiver Eingabe ist das Feld gut erkennbar */
+[data-uebungsbereich] input[type="text"]:focus {
+  outline: 2px solid #426b63;
+  outline-offset: 2px;
+}
+
+/* Auswahlfelder greifen das Grün des Beispielkastens auf */
+[data-uebungsbereich] input[type="radio"],
+[data-uebungsbereich] input[type="checkbox"] {
+  accent-color: #426b63;
+}
+
+[data-uebungsbereich] label {
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+/* Abstand für die Rückmeldung, sobald Text erscheint */
+[data-uebungsbereich] [role="status"] {
+  margin: 0;
+}
+
+[data-uebungsbereich] [role="status"]:not(:empty) {
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+
+/* Überschrift und Einleitung als zusammengehörigen Block setzen */
+.nominalisierung .aufgabenkarte > h2 {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+
+.nominalisierung .aufgabenkarte > p {
+  margin: 0.4rem 0;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+
+.nominalisierung .aufgabenkarte > p em {
+  font-style: normal;
+}
+
+/* Eine feine Linie trennt die Einleitung vom aktuellen Schritt */
+.nominalisierung [data-uebungsbereich] {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #dce5e2;
+}
+
+.nominalisierung [data-uebungsbereich] h3 {
+  margin: 0 0 0.65rem;
+  color: #526762;
+  font-size: 0.9rem;
+}
+
+/* Der Beispielkasten richtet sich nach der Länge des Satzes */
+.nominalisierung [data-uebungsbereich] .beispielsatz {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1.1rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #eeedf5;
+  color: #39364b;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* Genug Platz für eine längere Nominalgruppe */
+.nominalisierung [data-uebungsbereich] input[type="text"] {
+  width: min(100%, 38ch);
+  border: 1px solid #839792;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Klarer Tastaturfokus mit einer einzigen sichtbaren Kontur */
+.nominalisierung [data-uebungsbereich] input[type="text"]:focus {
+  border-color: #365b52;
+  outline: 2px solid #365b52;
+  outline-offset: -2px;
+}
+
+/* Die Aktion im aktuellen Schritt bekommt das dunkle Grün */
+.nominalisierung [data-uebungsbereich] .linkbutton {
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  border-radius: 8px;
+  background: #273a36;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nominalisierung [data-uebungsbereich] .linkbutton:hover {
+  background: #38554d;
+}
+
+[data-uebungsbereich] form > button:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+#nom-folientitel input,
+.nom-folientitel input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+}
+
+#nom-folientitel summary,
+.nom-folientitel summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.75rem;
+  background-color: #c6d8d9;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.kapitaelchen {
+	font-variant-caps: small-caps;
+}
